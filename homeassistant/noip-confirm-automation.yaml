@@ -1,0 +1,18 @@
+# Home Assistant: Settings > Automations > Create automation > Edit in YAML.
+# 1. Replace the webhook_id with something random (e.g. `openssl rand -hex 12`).
+# 2. Replace notify.mobile_app_your_phone with your phone's notify action.
+# 3. Set NOTIFY_WEBHOOK=http://<HA LAN IP>:8123/api/webhook/<that id>
+#    (use the LAN address: local_only rejects requests from outside your network).
+alias: No-IP confirm alerts
+description: Notifications from the noip-confirm job
+mode: queued
+triggers:
+  - trigger: webhook
+    webhook_id: noip-confirm-CHANGE-ME
+    allowed_methods: [POST]
+    local_only: true
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: "{{ trigger.data.title }}"
+      message: "{{ trigger.data.message }}"

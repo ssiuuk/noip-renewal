@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily No-IP hostname confirmation
+
+[Timer]
+# Fires once a day at a random time between 10:00 and 14:00 (so alerts arrive
+# while you're awake). Most days the job just checks its own records and exits
+# without touching No-IP: see CONFIRM_AFTER_DAYS / SAFETY_CHECK_DAYS in
+# noip-confirm.env. Inside the confirmation window it checks daily.
+OnCalendar=*-*-* 10:00
+RandomizedDelaySec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

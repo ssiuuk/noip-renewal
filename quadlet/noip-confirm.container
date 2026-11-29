@@ -1,0 +1,17 @@
+# Rootless Podman Quadlet: ~/.config/containers/systemd/noip-confirm.container
+# Started by noip-confirm.timer; runs once and exits.
+[Unit]
+Description=Confirm No-IP free hostnames
+OnFailure=noip-confirm-alert.service
+
+[Container]
+Image=localhost/noip-confirm:latest
+Secret=noip_username,type=env,target=NOIP_USERNAME
+Secret=noip_password,type=env,target=NOIP_PASSWORD
+Secret=noip_totp,type=env,target=NOIP_TOTP_SECRET
+EnvironmentFile=%h/.config/noip-confirm/noip-confirm.env
+Volume=%h/.local/share/noip-confirm:/data:Z
+PodmanArgs=--shm-size=256m
+
+[Service]
+RuntimeMaxSec=15min

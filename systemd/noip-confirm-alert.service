@@ -1,0 +1,7 @@
+[Unit]
+Description=Alert when No-IP hostname confirmation fails
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/noip-confirm/noip-confirm.env
+ExecStart=%h/.config/noip-confirm/alert.sh

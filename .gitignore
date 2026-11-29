@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.env
+!noip-confirm.env.example
+session.json
+debug/
+last-*.txt
+last-*.log
